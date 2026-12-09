@@ -26,7 +26,7 @@
   <nav class="site-header__nav" aria-label="Sections">
     <a href="#challenge">Challenge</a>
     <a href="#process">Process</a>
-    <a href="#solution">Solution</a>
+    <a href="#results">Results</a>
     <a href="#try">Try it</a>
   </nav>
   <a class="site-header__cta" href="https://lambda.com" rel="noopener">lambda.com</a>
@@ -48,10 +48,10 @@
     </figure>
     <div class="hero__inner">
       <p class="hero__kicker">Case study · Lambda at NVIDIA GTC 2026</p>
-      <h1 class="hero__title" id="hero-title">Interactive Quadtree Camera</h1>
+      <h1 class="hero__title" id="hero-title">Interactive quadtree camera</h1>
       <p class="hero__lede">A live camera on the booth kiosk that redraws each visitor as a quadtree: the recursive structure behind Lambda's event identity, and behind the supercomputers it represents.</p>
       <div class="hero__actions">
-        <a class="button button--primary" href="#solution">Watch it run</a>
+        <a class="button button--primary" href="#results">Watch it run</a>
         <a class="button button--secondary" href="#try">Try it in your browser</a>
       </div>
     </div>
@@ -75,25 +75,45 @@
     </dl>
   </section>
 
-  <!-- ============ OVERVIEW ============ -->
-  <section class="overview section" aria-labelledby="overview-title">
+  <!-- ============ 01 CHALLENGE ============ -->
+  <section class="section" id="challenge" aria-labelledby="challenge-title">
     <div class="container">
-      <h2 class="overview__statement" id="overview-title">The booth's visual system was a quadtree. The camera put visitors inside it.</h2>
-      <div class="indent">
-        <p>Lambda rebuilt its trade show booth for GTC 2026 around one idea: supercomputers that scale with ambition. A quadtree recursively divides a square into four smaller squares, adding density only where detail needs it. It's a literal picture of scaling, and it mirrors how GPU infrastructure is built: GPUs become nodes, nodes become racks, racks become pods.</p>
-        <p>The pattern ran across the hanging banner, the kiosk UI, the digital ads, and the print. The camera was the one surface where visitors could watch it form around them, in real time.</p>
+      <header class="section-head">
+        <p class="section-head__index">01<span>/</span> Challenge</p>
+        <h2 class="section-head__title" id="challenge-title">Make scale visible from the aisle</h2>
+        <p class="section-head__intro">Lambda's story had shifted from GPU cloud provider to builder of large-scale training and inference infrastructure. The booth had to show that, not claim it. The camera's job was to make the idea physical, under show-floor constraints.</p>
+      </header>
+
+      <div class="challenges">
+        <article class="challenge">
+          <h3>Turn a pattern into an experience</h3>
+          <p>The booth's identity was built on a quadtree pattern, and on every other surface it was static. We wanted one surface where it reacts to a person.</p>
+        </article>
+        <article class="challenge">
+          <h3>Engage before a rep does</h3>
+          <p>The previous booth was a backdrop for conversations. The camera had to pull people in with no instructions, no app, and no staff.</p>
+        </article>
+        <article class="challenge">
+          <h3>Read across a dark, dense hall</h3>
+          <p>GTC is a wall of screens. A portrait display that mirrors whoever stands in front of it reads from the aisle and rewards people up close.</p>
+        </article>
+        <article class="challenge">
+          <h3>Travel with the modular kit</h3>
+          <p>Lambda exhibits everywhere from a 20&nbsp;×&nbsp;20 island to a 10&nbsp;×&nbsp;10 inline. The camera had to live inside a freestanding kiosk and ship on the booth's 12-week timeline.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ EVENT IDENTITY ============ -->
-  <section class="section section--rule" id="system" aria-labelledby="system-title">
+  <!-- ============ OVERVIEW + EVENT IDENTITY ============ -->
+  <section class="overview section section--rule" id="system" aria-labelledby="overview-title">
     <div class="container">
-      <header class="section-head">
-        <p class="section-head__index">Event identity</p>
-        <h2 class="section-head__title" id="system-title">One pattern, every surface</h2>
-        <p class="section-head__intro">The quadtree was an event layer inside the existing Lambda brand: same type, palette, and line art. It framed the banner, the kiosk touchscreens, and the ads in and around the venue, dense at the edges and opening up around the message.</p>
-      </header>
+      <p class="section-head__index">Event identity</p>
+      <h2 class="overview__statement" id="overview-title">The booth's visual system was a quadtree. The camera put visitors inside it.</h2>
+      <div class="indent">
+        <p>Lambda rebuilt its trade show booth for GTC 2026 around one idea: supercomputers that scale with ambition. A quadtree recursively divides a square into four smaller squares, adding density only where detail needs it. It's a literal picture of scaling, and it mirrors how GPU infrastructure is built: GPUs become nodes, nodes become racks, racks become pods.</p>
+        <p>The quadtree became an event layer inside the existing Lambda brand, with the same type, palette, and line art. It framed the hanging banner, the kiosk touchscreens, the print, and the ads in and around the venue, dense at the edges and opening up around the message. The camera was the one surface where visitors could watch it form around them, in real time.</p>
+      </div>
 
       <figure class="system__banner">
         <div class="media-frame">
@@ -128,36 +148,6 @@
           </div>
           <figcaption class="caption"><span>Uber in-app ads</span> Co-branded with NVIDIA GTC</figcaption>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 01 CHALLENGE ============ -->
-  <section class="section section--rule" id="challenge" aria-labelledby="challenge-title">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-head__index">01<span>/</span> Challenge</p>
-        <h2 class="section-head__title" id="challenge-title">Make scale visible from the aisle</h2>
-        <p class="section-head__intro">Lambda's story had shifted from GPU cloud provider to builder of large-scale training and inference infrastructure. The booth had to show that, not claim it. The camera's job was to make the idea physical, under show-floor constraints.</p>
-      </header>
-
-      <div class="challenges">
-        <article class="challenge">
-          <h3>Turn a pattern into an experience</h3>
-          <p>Everywhere else, the quadtree was static. We wanted one surface where it reacts to a person.</p>
-        </article>
-        <article class="challenge">
-          <h3>Engage before a rep does</h3>
-          <p>The previous booth was a backdrop for conversations. The camera had to pull people in with no instructions, no app, and no staff.</p>
-        </article>
-        <article class="challenge">
-          <h3>Read across a dark, dense hall</h3>
-          <p>GTC is a wall of screens. A portrait display that mirrors whoever stands in front of it reads from the aisle and rewards people up close.</p>
-        </article>
-        <article class="challenge">
-          <h3>Travel with the modular kit</h3>
-          <p>Lambda exhibits everywhere from a 20&nbsp;×&nbsp;20 island to a 10&nbsp;×&nbsp;10 inline. The camera had to live inside a freestanding kiosk and ship on the booth's 12-week timeline.</p>
-        </article>
       </div>
     </div>
   </section>
@@ -230,7 +220,7 @@
           <div class="op op--out"><span class="op__name">out</span><span class="op__role">Kiosk display</span></div>
           <div class="op op--feed"><span class="op__name">moviefilein1–3</span><span class="op__role">Three 30-second campaign spots, into switch1</span></div>
         </div>
-        <figcaption class="caption" id="pipeline-caption"><span>TouchDesigner setup</span> A breakdown of how the project file is wired, from camera input to kiosk display. Each box is an operator, named as it appears in the file.</figcaption>
+        <figcaption class="caption" id="pipeline-caption"><span>TouchDesigner setup</span> A breakdown of how the project file is wired, from camera input to kiosk display.</figcaption>
       </figure>
 
       <!-- Step: first light -->
@@ -275,12 +265,12 @@
     </div>
   </section>
 
-  <!-- ============ 03 SOLUTION ============ -->
-  <section class="section section--rule" id="solution" aria-labelledby="solution-title">
+  <!-- ============ 03 RESULTS ============ -->
+  <section class="section section--rule" id="results" aria-labelledby="results-title">
     <div class="container">
       <header class="section-head">
-        <p class="section-head__index">03<span>/</span> Solution</p>
-        <h2 class="section-head__title" id="solution-title">Step in. Watch yourself subdivide.</h2>
+        <p class="section-head__index">03<span>/</span> Results</p>
+        <h2 class="section-head__title" id="results-title">Step in. Watch yourself subdivide.</h2>
         <p class="section-head__intro">On the show floor, the kiosk reads as an ad until someone walks into frame. Their silhouette resolves into a live quadtree in front of the Lambda mark, dense at the hairline and fingertips, coarse across the torso, and re-subdivides with every move. People wave, pose, and record it.</p>
       </header>
 
@@ -294,7 +284,7 @@
                 <source src="assets/video/show-floor-visitor.mp4" type="video/mp4">
               </video>
             </div>
-            <figcaption class="caption"><span>Show floor</span></figcaption>
+            <figcaption class="caption"><span>Quadtree camera in action</span></figcaption>
           </figure>
           <figure class="gallery__item">
             <div class="media-frame">
@@ -323,6 +313,24 @@
           </div>
         </div>
       </div>
+
+      <dl class="stats">
+        <div class="stat">
+          <dt>Shows so far</dt>
+          <dd class="stat__value">5</dd>
+          <dd class="stat__note">NVIDIA GTC 2026, then 4 more events with the same kiosks</dd>
+        </div>
+        <div class="stat">
+          <dt>Average dwell time at the booth</dt>
+          <dd class="stat__value">4<span class="stat__unit">min</span></dd>
+          <dd class="stat__note">Up from 2 minutes with the previous booth</dd>
+        </div>
+        <div class="stat">
+          <dt>Badge scans</dt>
+          <dd class="stat__value">+15%</dd>
+          <dd class="stat__note">Compared with the previous booth</dd>
+        </div>
+      </dl>
     </div>
   </section>
 

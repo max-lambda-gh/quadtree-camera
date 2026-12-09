@@ -96,7 +96,7 @@
     let last = t0;
 
     const ROOT = 256;
-    const MAX_DEPTH = 6;
+    const MAX_DEPTH = 5;                                  // finest cell: 8px
     // Trail: points laid along the cursor path. Each one keeps the grid subdivided around it
     // while its strength decays, so the tail coarsens level by level as it fades.
     const TRAIL_LIFE = reduceMotion.matches ? 0 : 1400;   // ms until a trail point is gone
@@ -106,7 +106,7 @@
     const SPACING = 7;                                    // px between trail points
     const MAX_POINTS = 480;
     const BUCKETS = 14;                                   // stroke alphas are batched into buckets
-    const ALPHA_BASE = 0.05, ALPHA_PEAK = 0.34;
+    const ALPHA_BASE = 0.05, ALPHA_PEAK = 0.24;
     // The camera kiosk on the right of the render, as a fraction of the video frame
     const KIOSK = { x: 0.718, y: 0.55 };
 
