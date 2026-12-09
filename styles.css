@@ -330,20 +330,21 @@ a { color: inherit; }
 .controls__buttons { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* ---------- Solution ---------- */
-.solution-grid {
-  margin-top: clamp(48px, 6vw, 80px);
-  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 72px);
-  align-items: stretch;
-}
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: start; }
-.gallery__item .media-frame { aspect-ratio: 9 / 16; }
-.gallery__item .media-frame video, .gallery__item .media-frame img { height: 100%; object-fit: cover; }
+/* The walk-by runs edge to edge, like the hero. Height is capped so it never fills more than most of the screen */
+.results-film { margin-top: clamp(48px, 6vw, 80px); }
+.results-film__frame { aspect-ratio: 16 / 9; width: 100%; max-height: 82vh; background: #000; border-block: 1px solid var(--rule); overflow: hidden; }
+.results-film__frame video { width: 100%; height: 100%; object-fit: cover; }
 
-/* The three callouts stack beside the clips, spread over their full height */
-.features { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
-.feature { border-top: 1px solid var(--color-shell); padding-top: 20px; }
-.feature h3 { font-family: var(--font-sans); font-weight: 600; font-size: 1.3rem; letter-spacing: -.01em; margin-bottom: 10px; }
-.feature p { line-height: 1.6; color: var(--text-body); }
+/* Below it: the tall clip takes the first stats column, the callouts take the other two and spread over the clip's height */
+.solution-grid { margin-top: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gallery__item--tall { padding-right: clamp(16px, 2.4vw, 32px); }
+.gallery__item--tall .media-frame { aspect-ratio: 9 / 16; }
+.gallery__item--tall .media-frame video { height: 100%; object-fit: cover; }
+
+.features { grid-column: 2 / span 2; padding-left: clamp(16px, 2.4vw, 32px); display: grid; grid-template-rows: repeat(3, 1fr); row-gap: 32px; }
+.feature::before { content: ""; display: block; height: 1px; background: var(--color-shell); margin-bottom: clamp(20px, 2vw, 28px); }
+.feature h3 { font-family: var(--font-sans); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 14px; }
+.feature p { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--text-body); max-width: 28em; }
 
 /* ---------- Results stats ---------- */
 .stats { margin-top: clamp(64px, 8vw, 112px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-shell); }
@@ -440,11 +441,11 @@ a { color: inherit; }
   .try__grid { grid-template-columns: 1fr; }
   .try__stage { width: min(340px, 80vw); justify-self: center; }
 
-  .solution-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr; }
   .stat, .stat + .stat { padding: 24px 0 28px; border-left: 0; border-bottom: 1px solid var(--rule); }
-  .gallery { gap: 12px; }
-  .features { justify-content: flex-start; gap: 28px; }
+  .solution-grid { grid-template-columns: 1fr; row-gap: 48px; }
+  .gallery__item--tall { width: min(340px, 75%); padding-right: 0; }
+  .features { grid-column: auto; padding-left: 0; grid-template-rows: none; row-gap: 32px; }
 
   .rail { grid-template-columns: repeat(4, minmax(200px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
   .rail > * { scroll-snap-align: start; }
