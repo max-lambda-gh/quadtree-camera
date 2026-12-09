@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Interactive Quadtree Camera | Lambda at NVIDIA GTC 2026</title>
+  <meta name="description" content="Case study: a live camera on Lambda's GTC 2026 booth kiosk that redraws each visitor as a quadtree, the recursive structure behind the event identity.">
+  <meta property="og:title" content="Interactive Quadtree Camera — Lambda at NVIDIA GTC 2026">
+  <meta property="og:description" content="A live camera that redraws each visitor as a quadtree, the recursive structure behind Lambda's event identity.">
+  <meta property="og:image" content="assets/video/booth-render-hero-poster.jpg">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://lambda.com" crossorigin>
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="site-header__logo" href="#top" aria-label="Lambda — back to top">
+    <svg viewBox="0 0 444 96" role="img" aria-hidden="true"><use href="#logo-horizontal"/></svg>
+  </a>
+  <nav class="site-header__nav" aria-label="Sections">
+    <a href="#challenge">Challenge</a>
+    <a href="#process">Process</a>
+    <a href="#solution">Solution</a>
+    <a href="#try">Try it</a>
+  </nav>
+  <a class="site-header__cta" href="https://lambda.com" rel="noopener">lambda.com</a>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <figure class="hero__stage">
+      <video class="hero__video" data-autoplay muted loop playsinline preload="auto"
+             poster="assets/video/booth-render-hero-poster.jpg"
+             aria-label="Animated render of the booth: the two kiosks cycle from campaign ads to the quadtree camera">
+        <source src="assets/video/booth-render-animated.mp4" type="video/mp4" media="(max-width: 1024px)">
+        <source src="assets/video/booth-render-hero.mp4" type="video/mp4">
+      </video>
+      <canvas class="hero__field" aria-hidden="true"></canvas>
+      <figcaption class="caption hero__caption"><span>Design render</span> Booth front, kiosks cycling from ads to camera mode</figcaption>
+    </figure>
+    <div class="hero__inner">
+      <p class="hero__kicker">Case study · Lambda at NVIDIA GTC 2026</p>
+      <h1 class="hero__title" id="hero-title">Interactive Quadtree Camera</h1>
+      <p class="hero__lede">A live camera on the booth kiosk that redraws each visitor as a quadtree: the recursive structure behind Lambda's event identity, and behind the supercomputers it represents.</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#solution">Watch it run</a>
+        <a class="button button--secondary" href="#try">Try it in your browser</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FACTS ============ -->
+  <section class="facts" aria-label="Project facts">
+    <dl class="facts__grid">
+      <div class="facts__item">
+        <dt>Debut</dt>
+        <dd>NVIDIA GTC 2026, San Jose. Redeployed at 4 events since.</dd>
+      </div>
+      <div class="facts__item">
+        <dt>Built with</dt>
+        <dd>TouchDesigner, a live camera, and the booth's 1080&nbsp;×&nbsp;1920 portrait kiosks</dd>
+      </div>
+      <div class="facts__item">
+        <dt>Scope</dt>
+        <dd>Concept, real-time visuals, content integration, on-site testing</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="overview section" aria-labelledby="overview-title">
+    <div class="container">
+      <h2 class="overview__statement" id="overview-title">The booth's visual system was a quadtree. The camera put visitors inside it.</h2>
+      <div class="indent">
+        <p>Lambda rebuilt its trade show booth for GTC 2026 around one idea: supercomputers that scale with ambition. A quadtree recursively divides a square into four smaller squares, adding density only where detail needs it. It's a literal picture of scaling, and it mirrors how GPU infrastructure is built: GPUs become nodes, nodes become racks, racks become pods.</p>
+        <p>The pattern ran across the hanging banner, the kiosk UI, the digital ads, and the print. The camera was the one surface where visitors could watch it form around them, in real time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EVENT IDENTITY ============ -->
+  <section class="section section--rule" id="system" aria-labelledby="system-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index">Event identity</p>
+        <h2 class="section-head__title" id="system-title">One pattern, every surface</h2>
+        <p class="section-head__intro">The quadtree was an event layer inside the existing Lambda brand: same type, palette, and line art. It framed the banner, the kiosk touchscreens, and the ads in and around the venue, dense at the edges and opening up around the message.</p>
+      </header>
+
+      <figure class="system__banner">
+        <div class="media-frame">
+          <img src="assets/img/banner-inner.jpg" width="2400" height="493" loading="lazy" decoding="async"
+               alt="Hanging banner, inner face: Supercomputers for training and inference, framed by quadtree squares that densify toward the corners">
+        </div>
+        <figcaption class="caption"><span>Hanging banner</span></figcaption>
+      </figure>
+
+      <figure class="system__block">
+        <div class="rail">
+          <div class="media-frame"><img src="assets/img/kiosk-ui-overview.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Kiosk screen: Supercomputers that scale with ambition, comparing Superclusters, 1-Click Clusters, and Instances"></div>
+          <div class="media-frame"><img src="assets/img/kiosk-ui-regions.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Kiosk screen: map of Lambda data center regions"></div>
+          <div class="media-frame"><img src="assets/img/spot-vera-rubin.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Campaign spot: NVIDIA Vera Rubin NVL72 coming to Lambda"></div>
+          <div class="media-frame"><img src="assets/img/spot-fully-managed.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Campaign spot: Fully managed AI infrastructure"></div>
+        </div>
+        <figcaption class="caption"><span>Kiosk screens</span> Two touchscreen tour pages and two campaign spots, each using a quadtree footer</figcaption>
+      </figure>
+
+      <div class="system__pair">
+        <figure>
+          <div class="media-frame">
+            <img src="assets/img/venue-digital-ad.jpg" width="1920" height="1080" loading="lazy" decoding="async"
+                 alt="Venue digital ad: The Superintelligence Cloud, with quadtree squares replacing the counters of three letters">
+          </div>
+          <figcaption class="caption"><span>Venue digital</span> NVIDIA GTC 2026</figcaption>
+        </figure>
+        <figure>
+          <div class="media-frame">
+            <img src="assets/img/uber-in-app-ads.jpg" width="1221" height="748" loading="lazy" decoding="async"
+                 alt="Three phones showing Lambda and NVIDIA GTC ads inside the Uber app, each with a quadtree pattern">
+          </div>
+          <figcaption class="caption"><span>Uber in-app ads</span> Co-branded with NVIDIA GTC</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 CHALLENGE ============ -->
+  <section class="section section--rule" id="challenge" aria-labelledby="challenge-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index">01<span>/</span> Challenge</p>
+        <h2 class="section-head__title" id="challenge-title">Make scale visible from the aisle</h2>
+        <p class="section-head__intro">Lambda's story had shifted from GPU cloud provider to builder of large-scale training and inference infrastructure. The booth had to show that, not claim it. The camera's job was to make the idea physical, under show-floor constraints.</p>
+      </header>
+
+      <div class="challenges">
+        <article class="challenge">
+          <h3>Turn a pattern into an experience</h3>
+          <p>Everywhere else, the quadtree was static. We wanted one surface where it reacts to a person.</p>
+        </article>
+        <article class="challenge">
+          <h3>Engage before a rep does</h3>
+          <p>The previous booth was a backdrop for conversations. The camera had to pull people in with no instructions, no app, and no staff.</p>
+        </article>
+        <article class="challenge">
+          <h3>Read across a dark, dense hall</h3>
+          <p>GTC is a wall of screens. A portrait display that mirrors whoever stands in front of it reads from the aisle and rewards people up close.</p>
+        </article>
+        <article class="challenge">
+          <h3>Travel with the modular kit</h3>
+          <p>Lambda exhibits everywhere from a 20&nbsp;×&nbsp;20 island to a 10&nbsp;×&nbsp;10 inline. The camera had to live inside a freestanding kiosk and ship on the booth's 12-week timeline.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 PROCESS ============ -->
+  <section class="section section--rule" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index">02<span>/</span> Process</p>
+        <h2 class="section-head__title" id="process-title">From pattern to mirror</h2>
+      </header>
+
+      <!-- Step: concept -->
+      <div class="step step--concept">
+        <div class="step__text">
+          <p class="step__meta">Concept</p>
+          <h3 class="step__title">One rule at every scale</h3>
+          <p>A quadtree starts with one square and splits it into four wherever the content needs more resolution. Flat regions stay coarse. Edges and detail get dense.</p>
+          <p>That rule, spend resolution where it matters, became the camera's rendering logic. Point it at a person and the structure concentrates at the hairline, the fingers, and the edge of the shoulders.</p>
+        </div>
+        <figure class="step__media depth-strip">
+          <svg viewBox="0 0 908 200" role="img" aria-labelledby="strip-title">
+            <title id="strip-title">A square subdividing into a quadtree across four depths</title>
+            <g class="depth-strip__cells">
+              <path d="M0.00 0.00h200.00v200.00h-200.00z" />
+              <path d="M236.00 0.00h100.00v100.00h-100.00zM336.00 0.00h100.00v100.00h-100.00zM236.00 100.00h100.00v100.00h-100.00zM336.00 100.00h100.00v100.00h-100.00z" />
+              <path d="M472.00 0.00h100.00v100.00h-100.00zM572.00 0.00h25.00v25.00h-25.00zM597.00 0.00h25.00v25.00h-25.00zM572.00 25.00h25.00v25.00h-25.00zM597.00 25.00h25.00v25.00h-25.00zM622.00 0.00h25.00v25.00h-25.00zM647.00 0.00h25.00v25.00h-25.00zM622.00 25.00h25.00v25.00h-25.00zM647.00 25.00h25.00v25.00h-25.00zM572.00 50.00h25.00v25.00h-25.00zM597.00 50.00h25.00v25.00h-25.00zM572.00 75.00h25.00v25.00h-25.00zM597.00 75.00h25.00v25.00h-25.00zM622.00 50.00h50.00v50.00h-50.00zM472.00 100.00h50.00v50.00h-50.00zM522.00 100.00h25.00v25.00h-25.00zM547.00 100.00h25.00v25.00h-25.00zM522.00 125.00h25.00v25.00h-25.00zM547.00 125.00h25.00v25.00h-25.00zM472.00 150.00h25.00v25.00h-25.00zM497.00 150.00h25.00v25.00h-25.00zM472.00 175.00h25.00v25.00h-25.00zM497.00 175.00h25.00v25.00h-25.00zM522.00 150.00h25.00v25.00h-25.00zM547.00 150.00h25.00v25.00h-25.00zM522.00 175.00h25.00v25.00h-25.00zM547.00 175.00h25.00v25.00h-25.00zM572.00 100.00h100.00v100.00h-100.00z" />
+              <path d="M708.00 0.00h100.00v100.00h-100.00zM808.00 0.00h25.00v25.00h-25.00zM833.00 0.00h25.00v25.00h-25.00zM808.00 25.00h25.00v25.00h-25.00zM833.00 25.00h12.50v12.50h-12.50zM845.50 25.00h6.25v6.25h-6.25zM851.75 25.00h6.25v6.25h-6.25zM845.50 31.25h6.25v6.25h-6.25zM851.75 31.25h3.12v3.12h-3.12zM854.88 31.25h3.12v3.12h-3.12zM851.75 34.38h3.12v3.12h-3.12zM854.88 34.38h3.12v3.12h-3.12zM833.00 37.50h12.50v12.50h-12.50zM845.50 37.50h3.12v3.12h-3.12zM848.62 37.50h3.12v3.12h-3.12zM845.50 40.62h3.12v3.12h-3.12zM848.62 40.62h3.12v3.12h-3.12zM851.75 37.50h3.12v3.12h-3.12zM854.88 37.50h3.12v3.12h-3.12zM851.75 40.62h3.12v3.12h-3.12zM854.88 40.62h3.12v3.12h-3.12zM845.50 43.75h3.12v3.12h-3.12zM848.62 43.75h3.12v3.12h-3.12zM845.50 46.88h3.12v3.12h-3.12zM848.62 46.88h3.12v3.12h-3.12zM851.75 43.75h6.25v6.25h-6.25zM858.00 0.00h12.50v12.50h-12.50zM870.50 0.00h6.25v6.25h-6.25zM876.75 0.00h6.25v6.25h-6.25zM870.50 6.25h6.25v6.25h-6.25zM876.75 6.25h3.12v3.12h-3.12zM879.88 6.25h3.12v3.12h-3.12zM876.75 9.38h3.12v3.12h-3.12zM879.88 9.38h3.12v3.12h-3.12zM858.00 12.50h6.25v6.25h-6.25zM864.25 12.50h6.25v6.25h-6.25zM858.00 18.75h6.25v6.25h-6.25zM864.25 18.75h3.12v3.12h-3.12zM867.38 18.75h3.12v3.12h-3.12zM864.25 21.88h3.12v3.12h-3.12zM867.38 21.88h3.12v3.12h-3.12zM870.50 12.50h3.12v3.12h-3.12zM873.62 12.50h3.12v3.12h-3.12zM870.50 15.62h3.12v3.12h-3.12zM873.62 15.62h3.12v3.12h-3.12zM876.75 12.50h3.12v3.12h-3.12zM879.88 12.50h3.12v3.12h-3.12zM876.75 15.62h3.12v3.12h-3.12zM879.88 15.62h3.12v3.12h-3.12zM870.50 18.75h3.12v3.12h-3.12zM873.62 18.75h3.12v3.12h-3.12zM870.50 21.88h3.12v3.12h-3.12zM873.62 21.88h3.12v3.12h-3.12zM876.75 18.75h6.25v6.25h-6.25zM883.00 0.00h6.25v6.25h-6.25zM889.25 0.00h3.12v3.12h-3.12zM892.38 0.00h3.12v3.12h-3.12zM889.25 3.12h3.12v3.12h-3.12zM892.38 3.12h3.12v3.12h-3.12zM883.00 6.25h3.12v3.12h-3.12zM886.12 6.25h3.12v3.12h-3.12zM883.00 9.38h3.12v3.12h-3.12zM886.12 9.38h3.12v3.12h-3.12zM889.25 6.25h3.12v3.12h-3.12zM892.38 6.25h3.12v3.12h-3.12zM889.25 9.38h3.12v3.12h-3.12zM892.38 9.38h3.12v3.12h-3.12zM895.50 0.00h3.12v3.12h-3.12zM898.62 0.00h3.12v3.12h-3.12zM895.50 3.12h3.12v3.12h-3.12zM898.62 3.12h3.12v3.12h-3.12zM901.75 0.00h6.25v6.25h-6.25zM895.50 6.25h6.25v6.25h-6.25zM901.75 6.25h6.25v6.25h-6.25zM883.00 12.50h12.50v12.50h-12.50zM895.50 12.50h12.50v12.50h-12.50zM858.00 25.00h3.12v3.12h-3.12zM861.12 25.00h3.12v3.12h-3.12zM858.00 28.12h3.12v3.12h-3.12zM861.12 28.12h3.12v3.12h-3.12zM864.25 25.00h3.12v3.12h-3.12zM867.38 25.00h3.12v3.12h-3.12zM864.25 28.12h3.12v3.12h-3.12zM867.38 28.12h3.12v3.12h-3.12zM858.00 31.25h3.12v3.12h-3.12zM861.12 31.25h3.12v3.12h-3.12zM858.00 34.38h3.12v3.12h-3.12zM861.12 34.38h3.12v3.12h-3.12zM864.25 31.25h6.25v6.25h-6.25zM870.50 25.00h12.50v12.50h-12.50zM858.00 37.50h12.50v12.50h-12.50zM870.50 37.50h12.50v12.50h-12.50zM883.00 25.00h25.00v25.00h-25.00zM808.00 50.00h12.50v12.50h-12.50zM820.50 50.00h12.50v12.50h-12.50zM808.00 62.50h12.50v12.50h-12.50zM820.50 62.50h6.25v6.25h-6.25zM826.75 62.50h3.12v3.12h-3.12zM829.88 62.50h3.12v3.12h-3.12zM826.75 65.62h3.12v3.12h-3.12zM829.88 65.62h3.12v3.12h-3.12zM820.50 68.75h6.25v6.25h-6.25zM826.75 68.75h3.12v3.12h-3.12zM829.88 68.75h3.12v3.12h-3.12zM826.75 71.88h3.12v3.12h-3.12zM829.88 71.88h3.12v3.12h-3.12zM833.00 50.00h6.25v6.25h-6.25zM839.25 50.00h3.12v3.12h-3.12zM842.38 50.00h3.12v3.12h-3.12zM839.25 53.12h3.12v3.12h-3.12zM842.38 53.12h3.12v3.12h-3.12zM833.00 56.25h3.12v3.12h-3.12zM836.12 56.25h3.12v3.12h-3.12zM833.00 59.38h3.12v3.12h-3.12zM836.12 59.38h3.12v3.12h-3.12zM839.25 56.25h6.25v6.25h-6.25zM845.50 50.00h12.50v12.50h-12.50zM833.00 62.50h12.50v12.50h-12.50zM845.50 62.50h12.50v12.50h-12.50zM808.00 75.00h12.50v12.50h-12.50zM820.50 75.00h3.12v3.12h-3.12zM823.62 75.00h3.12v3.12h-3.12zM820.50 78.12h3.12v3.12h-3.12zM823.62 78.12h3.12v3.12h-3.12zM826.75 75.00h6.25v6.25h-6.25zM820.50 81.25h3.12v3.12h-3.12zM823.62 81.25h3.12v3.12h-3.12zM820.50 84.38h3.12v3.12h-3.12zM823.62 84.38h3.12v3.12h-3.12zM826.75 81.25h6.25v6.25h-6.25zM808.00 87.50h6.25v6.25h-6.25zM814.25 87.50h3.12v3.12h-3.12zM817.38 87.50h3.12v3.12h-3.12zM814.25 90.62h3.12v3.12h-3.12zM817.38 90.62h3.12v3.12h-3.12zM808.00 93.75h3.12v3.12h-3.12zM811.12 93.75h3.12v3.12h-3.12zM808.00 96.88h3.12v3.12h-3.12zM811.12 96.88h3.12v3.12h-3.12zM814.25 93.75h6.25v6.25h-6.25zM820.50 87.50h12.50v12.50h-12.50zM833.00 75.00h25.00v25.00h-25.00zM858.00 50.00h50.00v50.00h-50.00zM708.00 100.00h50.00v50.00h-50.00zM758.00 100.00h25.00v25.00h-25.00zM783.00 100.00h12.50v12.50h-12.50zM795.50 100.00h6.25v6.25h-6.25zM801.75 100.00h3.12v3.12h-3.12zM804.88 100.00h3.12v3.12h-3.12zM801.75 103.12h3.12v3.12h-3.12zM804.88 103.12h3.12v3.12h-3.12zM795.50 106.25h6.25v6.25h-6.25zM801.75 106.25h3.12v3.12h-3.12zM804.88 106.25h3.12v3.12h-3.12zM801.75 109.38h3.12v3.12h-3.12zM804.88 109.38h3.12v3.12h-3.12zM783.00 112.50h6.25v6.25h-6.25zM789.25 112.50h6.25v6.25h-6.25zM783.00 118.75h6.25v6.25h-6.25zM789.25 118.75h3.12v3.12h-3.12zM792.38 118.75h3.12v3.12h-3.12zM789.25 121.88h3.12v3.12h-3.12zM792.38 121.88h3.12v3.12h-3.12zM795.50 112.50h3.12v3.12h-3.12zM798.62 112.50h3.12v3.12h-3.12zM795.50 115.62h3.12v3.12h-3.12zM798.62 115.62h3.12v3.12h-3.12zM801.75 112.50h6.25v6.25h-6.25zM795.50 118.75h6.25v6.25h-6.25zM801.75 118.75h6.25v6.25h-6.25zM758.00 125.00h12.50v12.50h-12.50zM770.50 125.00h12.50v12.50h-12.50zM758.00 137.50h12.50v12.50h-12.50zM770.50 137.50h6.25v6.25h-6.25zM776.75 137.50h3.12v3.12h-3.12zM779.88 137.50h3.12v3.12h-3.12zM776.75 140.62h3.12v3.12h-3.12zM779.88 140.62h3.12v3.12h-3.12zM770.50 143.75h3.12v3.12h-3.12zM773.62 143.75h3.12v3.12h-3.12zM770.50 146.88h3.12v3.12h-3.12zM773.62 146.88h3.12v3.12h-3.12zM776.75 143.75h3.12v3.12h-3.12zM779.88 143.75h3.12v3.12h-3.12zM776.75 146.88h3.12v3.12h-3.12zM779.88 146.88h3.12v3.12h-3.12zM783.00 125.00h3.12v3.12h-3.12zM786.12 125.00h3.12v3.12h-3.12zM783.00 128.12h3.12v3.12h-3.12zM786.12 128.12h3.12v3.12h-3.12zM789.25 125.00h3.12v3.12h-3.12zM792.38 125.00h3.12v3.12h-3.12zM789.25 128.12h3.12v3.12h-3.12zM792.38 128.12h3.12v3.12h-3.12zM783.00 131.25h3.12v3.12h-3.12zM786.12 131.25h3.12v3.12h-3.12zM783.00 134.38h3.12v3.12h-3.12zM786.12 134.38h3.12v3.12h-3.12zM789.25 131.25h6.25v6.25h-6.25zM795.50 125.00h12.50v12.50h-12.50zM783.00 137.50h12.50v12.50h-12.50zM795.50 137.50h12.50v12.50h-12.50zM708.00 150.00h25.00v25.00h-25.00zM733.00 150.00h12.50v12.50h-12.50zM745.50 150.00h12.50v12.50h-12.50zM733.00 162.50h12.50v12.50h-12.50zM745.50 162.50h6.25v6.25h-6.25zM751.75 162.50h3.12v3.12h-3.12zM754.88 162.50h3.12v3.12h-3.12zM751.75 165.62h3.12v3.12h-3.12zM754.88 165.62h3.12v3.12h-3.12zM745.50 168.75h3.12v3.12h-3.12zM748.62 168.75h3.12v3.12h-3.12zM745.50 171.88h3.12v3.12h-3.12zM748.62 171.88h3.12v3.12h-3.12zM751.75 168.75h3.12v3.12h-3.12zM754.88 168.75h3.12v3.12h-3.12zM751.75 171.88h3.12v3.12h-3.12zM754.88 171.88h3.12v3.12h-3.12zM708.00 175.00h12.50v12.50h-12.50zM720.50 175.00h6.25v6.25h-6.25zM726.75 175.00h6.25v6.25h-6.25zM720.50 181.25h6.25v6.25h-6.25zM726.75 181.25h3.12v3.12h-3.12zM729.88 181.25h3.12v3.12h-3.12zM726.75 184.38h3.12v3.12h-3.12zM729.88 184.38h3.12v3.12h-3.12zM708.00 187.50h6.25v6.25h-6.25zM714.25 187.50h3.12v3.12h-3.12zM717.38 187.50h3.12v3.12h-3.12zM714.25 190.62h3.12v3.12h-3.12zM717.38 190.62h3.12v3.12h-3.12zM708.00 193.75h3.12v3.12h-3.12zM711.12 193.75h3.12v3.12h-3.12zM708.00 196.88h3.12v3.12h-3.12zM711.12 196.88h3.12v3.12h-3.12zM714.25 193.75h3.12v3.12h-3.12zM717.38 193.75h3.12v3.12h-3.12zM714.25 196.88h3.12v3.12h-3.12zM717.38 196.88h3.12v3.12h-3.12zM720.50 187.50h3.12v3.12h-3.12zM723.62 187.50h3.12v3.12h-3.12zM720.50 190.62h3.12v3.12h-3.12zM723.62 190.62h3.12v3.12h-3.12zM726.75 187.50h3.12v3.12h-3.12zM729.88 187.50h3.12v3.12h-3.12zM726.75 190.62h3.12v3.12h-3.12zM729.88 190.62h3.12v3.12h-3.12zM720.50 193.75h3.12v3.12h-3.12zM723.62 193.75h3.12v3.12h-3.12zM720.50 196.88h3.12v3.12h-3.12zM723.62 196.88h3.12v3.12h-3.12zM726.75 193.75h6.25v6.25h-6.25zM733.00 175.00h6.25v6.25h-6.25zM739.25 175.00h3.12v3.12h-3.12zM742.38 175.00h3.12v3.12h-3.12zM739.25 178.12h3.12v3.12h-3.12zM742.38 178.12h3.12v3.12h-3.12zM733.00 181.25h3.12v3.12h-3.12zM736.12 181.25h3.12v3.12h-3.12zM733.00 184.38h3.12v3.12h-3.12zM736.12 184.38h3.12v3.12h-3.12zM739.25 181.25h3.12v3.12h-3.12zM742.38 181.25h3.12v3.12h-3.12zM739.25 184.38h3.12v3.12h-3.12zM742.38 184.38h3.12v3.12h-3.12zM745.50 175.00h3.12v3.12h-3.12zM748.62 175.00h3.12v3.12h-3.12zM745.50 178.12h3.12v3.12h-3.12zM748.62 178.12h3.12v3.12h-3.12zM751.75 175.00h6.25v6.25h-6.25zM745.50 181.25h6.25v6.25h-6.25zM751.75 181.25h6.25v6.25h-6.25zM733.00 187.50h12.50v12.50h-12.50zM745.50 187.50h12.50v12.50h-12.50zM758.00 150.00h6.25v6.25h-6.25zM764.25 150.00h3.12v3.12h-3.12zM767.38 150.00h3.12v3.12h-3.12zM764.25 153.12h3.12v3.12h-3.12zM767.38 153.12h3.12v3.12h-3.12zM758.00 156.25h3.12v3.12h-3.12zM761.12 156.25h3.12v3.12h-3.12zM758.00 159.38h3.12v3.12h-3.12zM761.12 159.38h3.12v3.12h-3.12zM764.25 156.25h3.12v3.12h-3.12zM767.38 156.25h3.12v3.12h-3.12zM764.25 159.38h3.12v3.12h-3.12zM767.38 159.38h3.12v3.12h-3.12zM770.50 150.00h3.12v3.12h-3.12zM773.62 150.00h3.12v3.12h-3.12zM770.50 153.12h3.12v3.12h-3.12zM773.62 153.12h3.12v3.12h-3.12zM776.75 150.00h6.25v6.25h-6.25zM770.50 156.25h6.25v6.25h-6.25zM776.75 156.25h6.25v6.25h-6.25zM758.00 162.50h3.12v3.12h-3.12zM761.12 162.50h3.12v3.12h-3.12zM758.00 165.62h3.12v3.12h-3.12zM761.12 165.62h3.12v3.12h-3.12zM764.25 162.50h6.25v6.25h-6.25zM758.00 168.75h6.25v6.25h-6.25zM764.25 168.75h6.25v6.25h-6.25zM770.50 162.50h12.50v12.50h-12.50zM783.00 150.00h25.00v25.00h-25.00zM758.00 175.00h25.00v25.00h-25.00zM783.00 175.00h25.00v25.00h-25.00zM808.00 100.00h100.00v100.00h-100.00z" />
+            </g>
+          </svg>
+          <ol class="depth-strip__labels" aria-label="Infrastructure levels">
+            <li>GPU</li><li>Node</li><li>Rack</li><li>Pod</li>
+          </ol>
+          <figcaption class="caption">The same structure repeats at every level of the stack.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Step: prototype -->
+      <div class="step step--reverse">
+        <div class="step__text">
+          <p class="step__meta">Prototype</p>
+          <h3 class="step__title">Build it in TouchDesigner</h3>
+          <p>The camera feed is fit to a 1080&nbsp;×&nbsp;1920 portrait frame and converted to monochrome. From there it splits into six parallel branches. Each one thresholds and edge-detects the image at its own setting, then mattes a grid at its own cell size.</p>
+          <p>Stacked, the six layers behave like a quadtree: coarse cells fill the body and finer cells collect along edges and detail, at a steady 30 fps on the kiosk.</p>
+        </div>
+        <figure class="step__media step__media--portrait">
+          <div class="media-frame">
+            <video data-autoplay muted loop playsinline preload="none"
+                   poster="assets/video/touchdesigner-network-poster.jpg"
+                   aria-label="Screen recording of the TouchDesigner network running behind the live output">
+              <source src="assets/video/touchdesigner-network.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="caption"><span>TouchDesigner</span> The working network, live behind its own output</figcaption>
+        </figure>
+      </div>
+
+      <figure class="pipeline" aria-labelledby="pipeline-caption">
+        <div class="pipeline__flow">
+          <div class="op"><span class="op__name">videodevin1</span><span class="op__role">Camera in</span></div>
+          <div class="op"><span class="op__name">fit1</span><span class="op__role">Fit to 1080&nbsp;×&nbsp;1920</span></div>
+          <div class="op"><span class="op__name">mono1</span><span class="op__role">Monochrome</span></div>
+          <div class="op op--stack">
+            <span class="op__name">× 6 branches</span>
+            <span class="op__chain">thresh → edge → matte → level</span>
+            <span class="op__role">One grid size per branch</span>
+          </div>
+          <div class="op"><span class="op__name">comp1–6</span><span class="op__role">Composite layers</span></div>
+          <div class="op op--accent"><span class="op__name">switch1</span><span class="op__role">Camera or campaign spot</span></div>
+          <div class="op op--out"><span class="op__name">out</span><span class="op__role">Kiosk display</span></div>
+          <div class="op op--feed"><span class="op__name">moviefilein1–3</span><span class="op__role">Three 30-second campaign spots, into switch1</span></div>
+        </div>
+        <figcaption class="caption" id="pipeline-caption"><span>TouchDesigner setup</span> A breakdown of how the project file is wired, from camera input to kiosk display. Each box is an operator, named as it appears in the file.</figcaption>
+      </figure>
+
+      <!-- Step: first light -->
+      <div class="step">
+        <div class="step__text">
+          <p class="step__meta">Trial run</p>
+          <h3 class="step__title">First light at the fabricator</h3>
+          <p>Two weeks before GTC, the camera ran on a production kiosk for the first time, on the shop floor at Rocky Mountain Exhibit in Salt Lake City.</p>
+          <p>Getting it right meant fine-tuning on the real hardware: the camera's sensitivity and the number of quadtree levels. The trial run was a success.</p>
+        </div>
+        <figure class="step__media step__media--portrait">
+          <div class="media-frame">
+            <video data-autoplay muted loop playsinline preload="none"
+                   poster="assets/video/fab-first-test-poster.jpg"
+                   aria-label="First test: two people rendered as a live quadtree on the kiosk at the fabricator">
+              <source src="assets/video/fab-first-test.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="caption"><span>First test</span> Shop floor, Salt Lake City</figcaption>
+        </figure>
+      </div>
+
+      <!-- Step: content loop -->
+      <div class="step step--reverse">
+        <div class="step__text">
+          <p class="step__meta">Integration</p>
+          <h3 class="step__title">Share the screen with the campaign</h3>
+          <p>The camera runs on the aisle face of the kiosk, inside the same loop as the campaign's digital ads. A switch alternates roughly 30-second camera windows with three 30-second spots, so the screen is never idle and never only an ad.</p>
+          <p>With no one in frame, the Lambda mark holds the screen. Step in and you subdivide in front of it.</p>
+        </div>
+        <figure class="step__media step__media--square">
+          <div class="media-frame">
+            <video data-autoplay muted loop playsinline preload="none"
+                   poster="assets/video/booth-render-kiosk-poster.jpg"
+                   aria-label="Animated render of one kiosk switching from a campaign spot to the quadtree camera">
+              <source src="assets/video/booth-render-kiosk.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="caption"><span>Design render</span> One kiosk, campaign spot to camera mode</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 SOLUTION ============ -->
+  <section class="section section--rule" id="solution" aria-labelledby="solution-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index">03<span>/</span> Solution</p>
+        <h2 class="section-head__title" id="solution-title">Step in. Watch yourself subdivide.</h2>
+        <p class="section-head__intro">On the show floor, the kiosk reads as an ad until someone walks into frame. Their silhouette resolves into a live quadtree in front of the Lambda mark, dense at the hairline and fingertips, coarse across the torso, and re-subdivides with every move. People wave, pose, and record it.</p>
+      </header>
+
+      <div class="solution-grid">
+        <div class="gallery">
+          <figure class="gallery__item">
+            <div class="media-frame">
+              <video data-autoplay muted loop playsinline preload="none"
+                     poster="assets/video/show-floor-visitor-poster.jpg"
+                     aria-label="A visitor poses with a peace sign in front of the kiosk and appears as a quadtree">
+                <source src="assets/video/show-floor-visitor.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption class="caption"><span>Show floor</span></figcaption>
+          </figure>
+          <figure class="gallery__item">
+            <div class="media-frame">
+              <video data-autoplay muted loop playsinline preload="none"
+                     poster="assets/video/show-floor-walkaround-poster.jpg"
+                     aria-label="Walking past the booth before the show opens, with a kiosk rendering passersby as quadtrees">
+                <source src="assets/video/show-floor-walkaround.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption class="caption"><span>Pre-show booth walk-by</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <h3>No instructions</h3>
+            <p>Standing in front of it is the whole interface. Nothing to download, tap, or explain.</p>
+          </div>
+          <div class="feature">
+            <h3>On-system</h3>
+            <p>Shell colored linework on a Terminal background, built from the same quadtree as the banner, kiosk UI, ads, and print.</p>
+          </div>
+          <div class="feature">
+            <h3>Goes where the kiosk goes</h3>
+            <p>It runs inside a freestanding kiosk, so the experience ships to every footprint, from 10&nbsp;×&nbsp;10 to 20&nbsp;×&nbsp;20.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECAP ============ -->
+  <section class="section section--rule" id="recap" aria-labelledby="recap-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__index">Event recap</p>
+        <h2 class="section-head__title" id="recap-title">Lambda at NVIDIA GTC 2026</h2>
+      </header>
+      <figure class="recap__player">
+        <div class="video-embed" data-youtube="MkaUzartd8Q" data-title="Lambda at NVIDIA GTC 2026 - Day 3 Recap">
+          <a class="video-embed__facade" href="https://www.youtube.com/watch?v=MkaUzartd8Q" rel="noopener"
+             aria-label="Play video: Lambda at NVIDIA GTC 2026, Day 3 recap">
+            <img src="assets/img/gtc-recap-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <span class="video-embed__play" aria-hidden="true">
+              <svg viewBox="0 0 12 14" width="12" height="14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg>
+              Play recap
+            </span>
+          </a>
+        </div>
+        <figcaption class="caption"><span>Day 3 recap</span> From the Lambda booth</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ TRY IT ============ -->
+  <section class="section section--rule try" id="try" aria-labelledby="try-title">
+    <div class="container try__grid">
+      <figure class="try__stage">
+        <div class="kiosk-frame kiosk-frame--demo">
+          <video class="try__placeholder" data-autoplay muted loop playsinline preload="none"
+                 poster="assets/video/hero-quadtree-camera-poster.jpg"
+                 aria-label="Kiosk output: a visitor rendered as a live quadtree in front of the Lambda logo">
+            <source src="assets/video/hero-quadtree-camera.mp4" type="video/mp4">
+          </video>
+          <canvas class="try__canvas" role="img" aria-label="Your camera feed redrawn as a live quadtree" hidden></canvas>
+          <video class="try__video" muted playsinline aria-hidden="true"></video>
+        </div>
+        <figcaption class="caption" id="try-status" aria-live="polite"><span>Kiosk output</span> 1080&nbsp;×&nbsp;1920, 30 fps, live</figcaption>
+      </figure>
+      <div class="try__panel">
+        <p class="section-head__index">Try it</p>
+        <h2 class="section-head__title" id="try-title">See yourself as a quadtree</h2>
+        <p class="try__text">Turn on your webcam to get the booth experience in your browser. Your silhouette breaks into squares that split smaller along your edges and stay large where the image is flat. Wave, turn your head, lean in: the grid re-subdivides with every move.</p>
+
+        <div class="controls">
+          <div class="control" data-camera-only hidden>
+            <label for="ctl-depth">Quadtree levels <output for="ctl-depth" id="out-depth">6</output></label>
+            <input type="range" id="ctl-depth" min="3" max="7" step="1" value="6">
+          </div>
+          <div class="control" data-camera-only hidden>
+            <label for="ctl-threshold">Threshold <output for="ctl-threshold" id="out-threshold">45</output></label>
+            <input type="range" id="ctl-threshold" min="5" max="95" step="1" value="45">
+          </div>
+          <div class="control control--check" data-camera-only hidden>
+            <input type="checkbox" id="ctl-invert">
+            <label for="ctl-invert">Invert, if you're darker than your background</label>
+          </div>
+          <div class="controls__buttons">
+            <button type="button" class="button button--primary" id="btn-camera">Turn on webcam</button>
+          </div>
+        </div>
+        <p class="try__note">Your webcam feed stays in your browser. Nothing is recorded or uploaded. This is a simplified version of the TouchDesigner build that ran at the booth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDITS ============ -->
+  <section class="section section--rule credits" id="credits" aria-labelledby="credits-title">
+    <div class="container credits__grid">
+      <h2 class="credits__title" id="credits-title">Credits</h2>
+      <div>
+        <h3 class="credits__group">Lambda</h3>
+        <ul class="credits__list">
+          <li><span>Max Point</span> Brand Design Lead</li>
+          <li><span>Rachid Coutney</span> Sr. Brand Designer</li>
+          <li><span>Daria Ivanova</span> Sr. Brand Designer</li>
+          <li><span>Shreyans Zaveri</span> Video Producer</li>
+          <li><span>Thomas Bordes</span> Head of Marketing</li>
+          <li><span>Demi Battaglia</span> Head of Partnership Marketing &amp; Events</li>
+          <li><span>Sam Cox</span> Event Manager</li>
+          <li><span>Khushboo Goel</span> Technical Product Marketing Manager</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="credits__group">Partners</h3>
+        <ul class="credits__list">
+          <li><span>Rocky Mountain Exhibit</span> Booth fabrication</li>
+        </ul>
+        <h3 class="credits__group">Tools</h3>
+        <ul class="credits__list">
+          <li><span>TouchDesigner</span> Real-time visuals</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <svg class="site-footer__logo" viewBox="0 0 444 96" role="img" aria-label="Lambda"><use href="#logo-horizontal"/></svg>
+    <p>© 2026 Lambda. Case study by Lambda Brand Design.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<!-- Logo symbol (Shell, horizontal lockup) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-horizontal" viewBox="0 0 444 96">
+    <g fill="currentColor">
+      <path d="M212.987 52.3619C212.987 41.5132 208.001 32.4703 192.524 32.4703C184.085 32.4703 177.727 34.7383 174.504 36.5296L179.114 44.7346C182.12 43.3334 186.138 42.2933 189.967 42.2933C197.077 42.2933 198.406 45.7747 198.406 48.2304V51.0329C183.391 51.0329 171.181 54.5431 171.181 66.5184C171.181 73.8712 176.773 80.6606 186.181 80.6606C191.686 80.6606 196.426 78.6816 199.46 75.0123H199.75L200.603 79.635H212.987V52.3762V52.3619ZM198.898 59.4979V62.8348C198.898 63.6871 198.796 64.5249 198.608 65.2761C197.669 68.1941 194.721 70.5632 191.108 70.5632C187.886 70.5632 184.49 69.552 184.461 65.8684C184.504 60.018 190.906 59.4834 198.883 59.4834L198.898 59.4979Z"/>
+      <path d="M343.379 55.7281C343.481 41.6004 335.46 32.4564 324.535 32.4564C318.191 32.4564 313.437 34.9988 310.72 38.9569H310.532V14.2983H296.37V79.5633H308.018L308.581 73.1494H308.769C312.035 78.6098 317.165 80.5888 322.483 80.5888C332.931 80.5888 343.379 72.2971 343.379 55.7136V55.7281ZM319.13 69.278C315.026 69.278 311.761 66.36 310.821 62.503C310.633 61.7519 310.547 60.8996 310.547 59.9606V53.1857C310.547 52.2467 310.633 51.3944 310.821 50.5422C311.761 46.3963 315.301 43.4783 319.13 43.4783C325.749 43.4783 328.928 49.1265 328.928 56.2915C328.928 64.5832 325.2 69.2925 319.13 69.2925V69.278Z"/>
+      <path d="M444 52.3619C444 41.5132 439 32.4703 423.538 32.4703C415.098 32.4703 408.74 34.7383 405.517 36.5296L410.127 44.7346C413.133 43.3334 417.15 42.2933 420.979 42.2933C428.09 42.2933 429.419 45.7747 429.419 48.2304V51.0329C414.405 51.0329 402.193 54.5431 402.193 66.5184C402.193 73.8712 407.8 80.6606 417.193 80.6606C422.7 80.6606 427.439 78.6816 430.474 75.0123H430.763L431.615 79.635H444V52.3762V52.3619ZM429.924 62.8348C429.924 63.6871 429.824 64.5249 429.636 65.2761C428.682 68.1941 425.748 70.5632 422.136 70.5632C418.913 70.5632 415.517 69.552 415.503 65.8684C415.531 60.018 421.948 59.4834 429.91 59.4834V62.8348H429.924Z"/>
+      <path d="M382.019 14.2844V37.6429H381.831C379.75 34.4359 375.3 32.4569 369.634 32.4569C358.579 32.4569 348.84 41.4276 348.926 56.9853C348.926 71.3153 357.713 80.6471 368.681 80.6471C374.634 80.6471 380.213 78.0036 383.146 72.8176H383.334L383.999 79.607H396.369V14.2844H382.019ZM382.005 59.0655C382.005 60.2933 381.903 61.3335 381.629 62.3735C380.777 66.4327 377.467 69.2496 373.305 69.2496C367.351 69.2496 363.479 64.3526 363.479 56.5231C363.479 49.257 366.889 43.421 373.406 43.421C377.843 43.421 380.964 46.6279 381.817 50.4993C381.918 51.2504 382.005 52.2906 382.005 53.0417V59.0799V59.0655Z"/>
+      <path d="M273.507 32.4703C270.096 32.4703 267.264 33.2215 264.721 34.7383C262.538 36.0673 260.472 37.9452 258.767 40.2998H258.579C256.599 35.4895 251.874 32.4703 245.919 32.4703C237.971 32.4703 233.911 36.804 231.931 39.7364H231.642L230.978 33.5105H219.258V79.6205H233.247V52.7519C233.247 51.6251 233.347 50.3105 233.81 49.1694C234.663 46.8147 236.83 43.9834 240.516 43.9834C245.052 43.9834 247.133 47.9415 247.133 53.7919V79.635H261.122V52.6652C261.122 51.5384 261.31 50.0217 261.686 48.996C262.625 46.2659 264.995 43.9979 268.304 43.9979C272.929 43.9979 275.11 47.8693 275.11 54.5575V79.635H289.1V52.4774C289.1 38.7108 282.394 32.4848 273.507 32.4848V32.4703Z"/>
+      <path d="M140.645 67.5295H165.978V79.606H126.18V16.0458H140.645V67.5295Z"/>
+      <path d="M24.8947 16.6858L41.5807 45.8905L23.0151 79.7119L34.9638 79.7023L47.3344 56.6279L60.5106 79.7119H72.6894L37.0735 16.6763L24.8947 16.6858Z"/>
+      <path d="M0 0V95.7843H95.8963V0H0ZM87.4287 87.3518H8.46765V8.43244H87.4287V87.3518Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<script src="script.js" defer></script>
+</body>
+</html>
