@@ -1,8 +1,9 @@
 /* Interactive Quadtree Camera — case study page behavior
    1. Videos play only while on screen (and not at all under reduced motion)
    2. Section highlighting in the header nav
-   3. Hero background: a point quadtree that densifies around the pointer
-   4. "Try it": a region quadtree over a live camera silhouette (kiosk output clip until the camera starts) */
+   3. Smooth scrolling (Lenis) and scroll reveals: text rises in, photos and videos resolve through a quadtree veil
+   4. Hero background: a point quadtree that densifies around the pointer
+   5. "Try it": a region quadtree over a live camera silhouette (kiosk output clip until the camera starts) */
 (() => {
   'use strict';
 
@@ -72,6 +73,132 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* 3. Smooth scrolling and scroll reveals (both off under reduced motion) */
+  /* ------------------------------------------------------------------ */
+  // Keep in sync with the :where() list under "Scroll reveals" in styles.css
+  const REVEAL_TEXT = [
+    '.section-head > *', '.overview > .container > .section-head__index', '.overview__statement', '.indent > p',
+    '.facts__item > *', '.challenge > *', '.step__text > *', 'figure > figcaption',
+    '.depth-strip__cells > path', '.depth-strip__labels > li', '.pipeline__flow > .op',
+    '.feature', '.stat > *', '.try__panel > *', '.credits__grid > *',
+  ].join(', ');
+  const VEILED = '.media-frame, .results-film__frame, .video-embed, .kiosk-frame';
+
+  if (!reduceMotion.matches) {
+    // Inertial wheel scrolling. Touch keeps native scrolling.
+    if (typeof window.Lenis === 'function') {
+      const easeInOutQuart = t => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
+      const lenis = new window.Lenis({ autoRaf: true, lerp: 0.1 });
+      // In-page links glide to their section. The html scroll-padding-top keeps the target clear of the fixed header,
+      // and focus moves to the section the way a native jump would.
+      document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const id = decodeURIComponent(a.hash.slice(1));
+        const target = id && document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        // Measure from the live scroll position, so a scroll Lenis hasn't caught up with can't throw off the landing
+        const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const y = id === 'top' ? 0 : target.getBoundingClientRect().top + window.scrollY - pad;
+        lenis.scrollTo(Math.round(y), { duration: 1.3, easing: easeInOutQuart });
+        if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const root = document.documentElement;
+      root.classList.add('reveal-ready', 'reveal-live');
+      const STEP = 80;       // ms between items that come into view together
+      const MAX_STEPS = 7;
+      const readingOrder = (a, b) =>
+        (Math.round(a.boundingClientRect.top / 12) - Math.round(b.boundingClientRect.top / 12)) ||
+        (a.boundingClientRect.left - b.boundingClientRect.left);
+
+      // Text: a short rise and fade. Whatever enters together cascades in reading order.
+      const textIO = new IntersectionObserver(entries => {
+        let k = 0;
+        entries
+          .filter(e => e.isIntersecting || e.boundingClientRect.bottom < 0)
+          .sort(readingOrder)
+          .forEach(e => {
+            const el = e.target;
+            textIO.unobserve(el);
+            const delay = e.isIntersecting ? Math.min(k++, MAX_STEPS) * STEP : 0;
+            el.style.setProperty('--reveal-delay', `${delay}ms`);
+            el.classList.add('is-revealed');
+            setTimeout(() => { el.classList.add('reveal-done'); el.style.removeProperty('--reveal-delay'); }, delay + 1200);
+          });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll(REVEAL_TEXT).forEach(el => textIO.observe(el));
+
+      // Photos and videos: a quadtree of Terminal cells over the frame clears in a diagonal sweep, the way the
+      // camera resolves a person, while the image settles from a slight zoom.
+      const buildVeil = frame => {
+        const w = frame.clientWidth, h = frame.clientHeight;
+        if (!w || !h) return false;
+        // Near-square root cells: two across the short side
+        const cols = w >= h ? Math.max(2, Math.round((2 * w) / h)) : 2;
+        const rows = w >= h ? 2 : Math.max(2, Math.round((2 * h) / w));
+        const cells = [];
+        const split = (x, y, cw, ch, depth) => {
+          if (depth < 2 && Math.random() < (depth ? 0.42 : 0.68)) {
+            const hw = cw / 2, hh = ch / 2;
+            split(x, y, hw, hh, depth + 1); split(x + hw, y, hw, hh, depth + 1);
+            split(x, y + hh, hw, hh, depth + 1); split(x + hw, y + hh, hw, hh, depth + 1);
+          } else {
+            cells.push([x, y, cw, ch]);
+          }
+        };
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) split(c / cols, r / rows, 1 / cols, 1 / rows, 0);
+
+        const veil = document.createElement('div');
+        veil.className = 'qt-veil';
+        veil.setAttribute('aria-hidden', 'true');
+        cells.forEach(([x, y, cw, ch]) => {
+          const cell = document.createElement('i');
+          const d = Math.round(((x + cw / 2) * 0.62 + (y + ch / 2) * 0.38) * 520 + Math.random() * 200);
+          // 1px overlap so no seams show the image underneath
+          cell.style.cssText = `left:${x * 100}%;top:${y * 100}%;width:calc(${cw * 100}% + 1px);height:calc(${ch * 100}% + 1px);--d:${d}ms`;
+          veil.appendChild(cell);
+        });
+        frame.appendChild(veil);
+        frame.classList.add('qt-veiled');
+        return true;
+      };
+      // After a long jump a lazy image may not be in yet: wait for it (up to 2 s) so the veil never clears onto black
+      const imageReady = frame => {
+        const img = frame.querySelector(':scope > img, :scope > .video-embed__facade > img');
+        if (!img || (img.complete && img.naturalWidth)) return Promise.resolve();
+        img.loading = 'eager';
+        return new Promise(done => {
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+          setTimeout(done, 2000);
+        });
+      };
+      const openVeil = frame => {
+        const veil = frame.querySelector(':scope > .qt-veil');
+        if (!veil) return;
+        imageReady(frame).then(() => {
+          requestAnimationFrame(() => { veil.classList.add('is-open'); frame.classList.add('qt-resolved'); });
+          setTimeout(() => { veil.remove(); frame.classList.remove('qt-veiled', 'qt-resolved'); }, 1700);
+        });
+      };
+      const veilIO = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting && e.boundingClientRect.bottom >= 0) return;
+          veilIO.unobserve(e.target);
+          openVeil(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      document.querySelectorAll(VEILED).forEach(frame => { if (buildVeil(frame)) veilIO.observe(frame); });
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Shared canvas helpers                                               */
   /* ------------------------------------------------------------------ */
   const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
@@ -82,7 +209,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* 3. Hero field                                                       */
+  /* 4. Hero field                                                       */
   /* ------------------------------------------------------------------ */
   (function heroField() {
     const canvas = document.querySelector('.hero__field');
@@ -280,7 +407,7 @@
   })();
 
   /* ------------------------------------------------------------------ */
-  /* 4. Try it                                                           */
+  /* 5. Try it                                                           */
   /* ------------------------------------------------------------------ */
   (function tryIt() {
     const canvas = document.querySelector('.try__canvas');

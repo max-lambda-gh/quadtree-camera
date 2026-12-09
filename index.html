@@ -14,6 +14,14 @@
   <link rel="preconnect" href="https://lambda.com" crossorigin>
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Hide scroll-reveal targets before first paint. script.js reveals them; if it never runs, they come back after 3 seconds.
+    (function (d) {
+      if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      d.classList.add('reveal-ready');
+      setTimeout(function () { if (!d.classList.contains('reveal-live')) d.classList.remove('reveal-ready'); }, 3000);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
 
@@ -123,15 +131,20 @@
         <figcaption class="caption"><span>Hanging banner</span></figcaption>
       </figure>
 
-      <figure class="system__block">
-        <div class="rail">
+      <div class="system__block">
+        <figure class="system__render">
+          <div class="media-frame">
+            <img src="assets/img/booth-render-back.jpg" width="2000" height="1372" loading="lazy" decoding="async"
+                 alt="Design render of the back of the booth: the hanging banner, a back wall reading Supercomputers that scale with ambition, and kiosks showing campaign spots, all framed by quadtree squares">
+          </div>
+          <figcaption class="caption"><span>Design render</span> Back of the booth</figcaption>
+        </figure>
+        <figure class="system__screens">
           <div class="media-frame"><img src="assets/img/kiosk-ui-overview.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Kiosk screen: Supercomputers that scale with ambition, comparing Superclusters, 1-Click Clusters, and Instances"></div>
           <div class="media-frame"><img src="assets/img/kiosk-ui-regions.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Kiosk screen: map of Lambda data center regions"></div>
-          <div class="media-frame"><img src="assets/img/spot-vera-rubin.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Campaign spot: NVIDIA Vera Rubin NVL72 coming to Lambda"></div>
-          <div class="media-frame"><img src="assets/img/spot-fully-managed.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Campaign spot: Fully managed AI infrastructure"></div>
-        </div>
-        <figcaption class="caption"><span>Kiosk screens</span> Two touchscreen tour pages and two campaign spots, each using a quadtree footer</figcaption>
-      </figure>
+          <figcaption class="caption"><span>Kiosk screens</span> Two touchscreen tour pages, each using a quadtree footer</figcaption>
+        </figure>
+      </div>
 
       <div class="system__pair">
         <figure>
@@ -457,6 +470,7 @@
   </symbol>
 </svg>
 
+<script src="vendor/lenis.min.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

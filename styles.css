@@ -21,6 +21,7 @@
   --gutter: clamp(16px, 4vw, 40px);
   --section-y: clamp(80px, 11vw, 160px);
   --ease: cubic-bezier(.6, 0, .4, 1);
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
   /* lambda.com chroma-shift edge */
   --shadow-rgb: 0 .99px 0 0 #ff0, .99px 0 0 0 #0ff, 1.98px .99px 0 0 #0f0, 0 -.99px 0 0 #00f, -.99px 0 0 0 #f0f, -1.98px 0 0 0 #f00;
 }
@@ -235,8 +236,18 @@ a { color: inherit; }
 /* ---------- Event identity ---------- */
 .system__banner { margin-top: clamp(72px, 9vw, 128px); }
 .system__block, .system__pair { margin-top: clamp(32px, 4vw, 56px); }
+/* Rows of images share one height: each column's width follows its image's aspect ratio.
+   Booth render 2000 × 1372 next to two 9:16 kiosk screens; the screens sit on a subgrid so their gap matches */
+.system__block { display: grid; grid-template-columns: minmax(0, 1.458fr) repeat(2, minmax(0, .5625fr)); gap: clamp(12px, 1.6vw, 20px); align-items: start; }
+.system__screens { grid-column: span 2; display: grid; grid-template-columns: subgrid; row-gap: 0; }
+.system__screens .caption { grid-column: 1 / -1; }
 .system__pair { display: grid; grid-template-columns: 1.778fr 1.632fr; gap: clamp(16px, 2vw, 28px); align-items: start; }
-.rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+/* Ratios set on the frames (borders included), so the 1px borders can't knock the heights out of line */
+.system__render .media-frame { aspect-ratio: 2000 / 1372; }
+.system__screens .media-frame { aspect-ratio: 9 / 16; }
+.system__pair figure:first-child .media-frame { aspect-ratio: 1920 / 1080; }
+.system__pair figure:last-child .media-frame { aspect-ratio: 1221 / 748; }
+:is(.system__block, .system__pair) .media-frame img { height: 100%; object-fit: cover; }
 
 /* ---------- Challenge ---------- */
 .challenges {
@@ -387,6 +398,38 @@ a { color: inherit; }
 .site-footer a:hover { text-decoration: underline; }
 
 /* ---------- Responsive ---------- */
+/* ---------- Smooth scrolling (Lenis, from vendor/lenis.min.js) ---------- */
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+/* In-page links move focus to their section; sections take focus without drawing a ring */
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Scroll reveals ----------
+   The inline script in <head> adds .reveal-ready (never under reduced motion), and script.js reveals each target
+   as it scrolls in. Keep this list in sync with REVEAL_TEXT in script.js. */
+.reveal-ready :where(
+  .section-head > *, .overview > .container > .section-head__index, .overview__statement, .indent > p,
+  .facts__item > *, .challenge > *, .step__text > *, figure > figcaption,
+  .depth-strip__cells > path, .depth-strip__labels > li, .pipeline__flow > .op,
+  .feature, .stat > *, .try__panel > *, .credits__grid > *
+):not(.is-revealed) { opacity: 0; transform: translate3d(0, 18px, 0); }
+.reveal-ready .depth-strip__cells > path { transform: none; }
+.reveal-ready .is-revealed:not(.reveal-done) {
+  transition: opacity .8s var(--ease-out) var(--reveal-delay, 0ms), transform 1.1s var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+/* Photos and videos resolve through a quadtree veil: Terminal cells with Shell hairlines that clear in a diagonal sweep */
+.media-frame, .results-film__frame { position: relative; }
+.qt-veil { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--color-terminal); }
+.kiosk-frame > .qt-veil { inset: 10px; }
+.qt-veil i { position: absolute; background: var(--color-terminal); box-shadow: inset -1px -1px 0 rgba(231, 230, 217, .16); transition: opacity .34s var(--ease-out) var(--d, 0ms); }
+.qt-veil.is-open { background: transparent; }
+.qt-veil.is-open i { opacity: 0; }
+.qt-veiled > :is(img, video, canvas), .qt-veiled > .video-embed__facade > img { transform: scale(1.04); }
+.qt-resolved > :is(img, video, canvas), .qt-resolved > .video-embed__facade > img { transform: none; transition: transform 1.6s var(--ease-out); }
+
 @media (max-width: 1080px) {
   .site-header__nav a { padding: 0 14px; }
 }
@@ -447,8 +490,8 @@ a { color: inherit; }
   .gallery__item--tall { width: min(340px, 75%); padding-right: 0; }
   .features { grid-column: auto; padding-left: 0; grid-template-rows: none; row-gap: 32px; }
 
-  .rail { grid-template-columns: repeat(4, minmax(200px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
-  .rail > * { scroll-snap-align: start; }
+  .system__block { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .system__screens { grid-column: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
   .system__pair { grid-template-columns: 1fr; }
 
   .credits__grid { grid-template-columns: 1fr; }
