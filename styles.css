@@ -45,7 +45,7 @@ body {
 
 /* Body copy is Suisse Intl Light. Mono is reserved for UI text: nav, buttons, labels, captions, diagram nodes,
    and is always set in uppercase. */
-.site-header__nav a, .site-header__cta, .button, .caption, .facts__item dt, .section-head__index,
+.site-header__nav a, .site-header__cta, .site-header__label, .button, .caption, .facts__item dt, .section-head__index,
 .step__meta, .depth-strip__labels, .op, .control label, .stat dt,
 .credits__group, .site-footer__inner, .skip-link, .video-embed__play {
   font-family: var(--font-mono);
@@ -73,7 +73,7 @@ a { color: inherit; }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   height: var(--header-h);
-  display: grid; grid-template-columns: auto 1fr auto; align-items: stretch;
+  display: grid; grid-template-columns: auto auto 1fr auto; align-items: stretch;
   background: rgba(11, 11, 11, .92);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--rule);
@@ -85,6 +85,13 @@ a { color: inherit; }
   color: var(--color-shell);
 }
 .site-header__logo svg { width: 128px; height: auto; }
+/* Sits beside the logo, in its own cell, so it reads as part of the lockup rather than a nav link */
+.site-header__label {
+  display: flex; align-items: center;
+  padding: 0 clamp(16px, 2vw, 28px);
+  border-right: 1px solid var(--rule);
+  font-size: 14px; letter-spacing: .05em; color: var(--text-muted); white-space: nowrap;
+}
 .site-header__nav { display: flex; justify-content: center; align-items: stretch; }
 .site-header__nav a, .site-header__cta {
   display: flex; align-items: center;
@@ -457,10 +464,10 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 @media (max-width: 900px) {
   :root { --header-h: 60px; }
-  .site-header { grid-template-columns: 1fr auto; }
+  .site-header { grid-template-columns: auto minmax(0, 1fr) auto; }
   .site-header__nav { display: none; }
-  .site-header__logo { border-right: 0; }
   .site-header__logo svg { width: 108px; }
+  .site-header__label { font-size: 12px; padding: 0 clamp(10px, 3.5vw, 14px); border-right: 0; overflow: hidden; }
   .site-header__cta { font-size: 12px; padding: 0 16px; }
 
   .hero__title { font-size: clamp(3rem, 12vw, 5.5rem); }
